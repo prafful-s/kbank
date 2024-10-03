@@ -81,7 +81,7 @@
 							<groupId>com.adobe.aem.guides</groupId>
 							<artifactId>aem-guides-wknd.all</artifactId>
 							<type>zip</type>
-							<target>/apps/aem-trials-vendor-packages/content/install</target>
+							<target>/apps/kbank-vendor-packages/content/install</target>
 						</embedded>
                     </embeddeds>
                 </configuration>
