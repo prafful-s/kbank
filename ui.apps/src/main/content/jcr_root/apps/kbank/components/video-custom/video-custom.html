@@ -1,0 +1,28 @@
+
+
+<div class="video-custom1">
+
+		<div data-sly-test="${properties.srcPath == null || !properties.srcPath}">
+            <p data-sly-test="${wcmmode.edit}" style="text-align:center">
+                Double Click to Author/Modify the 'Video-Custom' component
+            </p>
+        </div>
+
+        <sly
+            data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+            data-sly-call="${clientlib.all @ categories='video-custom'}" />
+
+        <div class="vc-container" data-sly-test="${properties.srcPath}">
+			<div class="vc-path">${properties.srcPath}</div>
+                <div class="content-block">
+                
+                    <video id="myVideo" autoplay="autoplay" preload="auto" fetchpriority="high" playsinline muted>
+                        <source src="${properties.srcPath}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+				</div>
+			</div>
+        </div>
+
+</div>     

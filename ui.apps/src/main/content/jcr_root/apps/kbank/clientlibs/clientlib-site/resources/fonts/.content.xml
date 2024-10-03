@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="sling:OrderedFolder">
+    <jcr:content jcr:primaryType="nt:unstructured"/>
+    <kbank_icons.woff2/>
+    <kbankSans-Medium.woff2/>
+    <kbankSans-Light.woff2/>
+    <kbankSans-Regular.woff2/>
+    <BootsHoliday-Regular.woff/>
+    <BootsSharp-Bold.woff/>
+    <BootsSharp-Light.woff/>
+    <BootsSharp-Regular.woff/>
+    <F37Ginger-Bold.woff/>
+    <F37Ginger-Regular.woff/>
+    <fa/>
+</jcr:root>

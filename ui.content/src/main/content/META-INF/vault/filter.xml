@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <workspaceFilter version="1.0">
-    <filter root="/conf/adobedemosystemprogram22" mode="merge"/>
-    <filter root="/content/adobedemosystemprogram22" mode="merge"/>
-    <filter root="/content/dam/adobedemosystemprogram22" mode="merge">
-        <exclude pattern="/content/dam/adobedemosystemprogram22(/.*)?"/>
-        <include pattern="/content/dam/adobedemosystemprogram22/jcr:content(/.*)?"/>
-    </filter>
-    <filter root="/content/dam/adobedemosystemprogram22/asset.jpg" mode="merge"/>
-    <filter root="/content/experience-fragments/adobedemosystemprogram22" mode="merge"/>
+    <filter root="/conf/kbank" mode="merge"/>
+    <filter root="/content/kbank" mode="merge"/>
+    <filter root="/content/dam/kbank/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/kbank" mode="merge"/>
 </workspaceFilter>

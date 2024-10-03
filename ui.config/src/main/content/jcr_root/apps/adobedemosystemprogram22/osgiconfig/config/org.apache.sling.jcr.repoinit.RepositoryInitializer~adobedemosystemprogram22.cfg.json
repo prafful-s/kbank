@@ -1,7 +1,0 @@
-{
-    "scripts": [
-        "create path (sling:OrderedFolder) /content/dam/adobedemosystemprogram22",
-        "create path (nt:unstructured) /content/dam/adobedemosystemprogram22/jcr:content",
-        "set properties on /content/dam/adobedemosystemprogram22/jcr:content\n  set cq:conf{String} to /conf/adobedemosystemprogram22\n  set jcr:title{String} to \"adobedemosystemprogram22\"\nend"
-    ]
-}

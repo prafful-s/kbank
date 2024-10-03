@@ -1,0 +1,74 @@
+
+
+@font-face {
+  font-family: "kbank Sans Light";
+  src: url(../resources/fonts/kbankSans-Light.woff2) format("woff"),
+    url(../resources/fonts/kbankSans-Light.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "kbank Sans Regular";
+  src: url(../resources/fonts/kbankSans-Regular.woff2) format("woff"),
+    url(../resources/fonts/kbankSans-Regular.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "kbank Sans Medium";
+  src: url(../resources/fonts/kbankSans-Medium.woff2) format("woff"),
+    url(../resources/fonts/kbankSans-Medium.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+
+@font-face {
+  font-family: "Ginger";
+  src: url(../resources/fonts/F37Ginger-Regular.woff) format("woff"),
+    url(../resources/fonts/F37Ginger-Regular.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Ginger Bold";
+  src: url(../resources/fonts/F37Ginger-Bold.woff) format("woff"),
+    url(../resources/fonts/F37Ginger-Bold.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Boots Sharp";
+  src: url(../resources/fonts/BootsSharp-Light.woff) format("woff"),
+    url(../resources/fonts/BootsSharp-Light.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Boots Sharp";
+  src: url(../resources/fonts/BootsSharp-Regular.woff) format("woff"),
+    url(../resources/fonts/BootsSharp-Regular.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Boots Sharp";
+  src: url(../resources/fonts/BootsSharp-Bold.woff) format("woff"),
+    url(../resources/fonts/BootsSharp-Bold.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Boots Holiday";
+  src: url(../resources/fonts/BootsHoliday-Regular.woff) format("woff"),
+    url(../resources/fonts/BootsHoliday-Regular.otf) format("otf");
+  font-style: normal;
+  font-weight: 400;
+}

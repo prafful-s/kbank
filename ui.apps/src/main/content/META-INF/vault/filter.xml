@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <workspaceFilter version="1.0">
-    <filter root="/apps/adobedemosystemprogram22/clientlibs"/>
-    <filter root="/apps/adobedemosystemprogram22/components"/>
-    <filter root="/apps/adobedemosystemprogram22/i18n"/>
+    <filter root="/apps/kbank/clientlibs"/>
+    <filter root="/apps/kbank/components"/>
+    <filter root="/apps/kbank/i18n"/>
+    <filter root="/apps/msm/kbank_blueprint" mode="merge"/>
 </workspaceFilter>
