@@ -1,0 +1,90 @@
+package com.adobe.kbank.core.models;
+
+import com.day.cq.tagging.TagManager;
+import org.apache.sling.api.resource.Resource;
+import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.models.annotations.DefaultInjectionStrategy;
+import org.apache.sling.models.annotations.Model;
+import org.apache.sling.models.annotations.injectorspecific.SlingObject;
+
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.OffsetDateTime;
+import java.util.Date;
+
+@Model(adaptables = Resource.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
+public class ArticleModel {
+
+    @Inject
+    private String publishDate;
+
+    @Inject
+    private String fileReference;
+
+    @Inject
+    @Named("jcr:description")
+    private String description;
+
+    @Inject
+    @Named("jcr:title")
+    private String title;
+
+    @Inject
+    private String[] articleTags;
+
+    @SlingObject
+    ResourceResolver resolver;
+
+    public String getFileReference() {
+        return fileReference;
+    }
+
+    public void setFileReference(String fileReference) {
+        this.fileReference = fileReference;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String[] getArticleTags() {
+        TagManager tagManager = resolver.adaptTo(TagManager.class);
+        return new String[] {tagManager.resolve(articleTags[0]).getTitle()};
+    }
+
+    public void setArticleTags(String[] pageTags) {
+        this.articleTags = pageTags;
+    }
+
+    public String getPublishDate() {
+        String modifiedPublishDate = null;
+        SimpleDateFormat format1 = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat format2 = new SimpleDateFormat("dd-MMM-yyyy");
+        if(null != publishDate){
+            try {
+                Date convertedEndDate = format1.parse(OffsetDateTime.parse(publishDate).toLocalDate().toString());
+                modifiedPublishDate = format2.format(convertedEndDate).replace("-", " ");
+            } catch (ParseException e) {
+            }
+        }
+        return modifiedPublishDate;
+    }
+
+    public void setPublishDate(String publishDate) {
+        this.publishDate = publishDate;
+    }
+}
