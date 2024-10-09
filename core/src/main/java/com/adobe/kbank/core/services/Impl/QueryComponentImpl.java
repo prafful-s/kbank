@@ -7,7 +7,8 @@ import com.day.cq.search.Query;
 import com.day.cq.search.QueryBuilder;
 import com.day.cq.search.result.Hit;
 import com.day.cq.search.result.SearchResult;
-import com.day.cq.tagging.TagManager;
+import com.day.cq.wcm.api.Page;
+import com.day.cq.wcm.api.PageManager;
 import org.apache.sling.api.resource.LoginException;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
@@ -64,6 +65,9 @@ public class QueryComponentImpl implements QueryComponent {
                 if(null != articleModel.getArticleTags() && articleModel.getArticleTags().length > 0){
                     objMap.put("tag", articleModel.getArticleTags()[0]);
                 }
+                PageManager pageManager = resolver.adaptTo(PageManager.class);
+                Page currentPage = pageManager.getContainingPage(resource);
+                objMap.put("pagePath", currentPage.getPath());
                 log.info("map associated with article {}", objMap);
                 list.add(objMap);
             }
