@@ -1,31 +1,33 @@
-<sly data-sly-use.listNewsEvent="com.adobe.kbank.core.models.ListArticles">
+<sly data-sly-use.listNewsEvent="com.adobe.kbank.core.models.ArticlesList">
     <div class="cmp-container">
         <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12"
              data-sly-list.item=${listNewsEvent.objectList}>
-            <a href="${item.pagePath}">
-                <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
-                    <div id="teaser-4fb0231ab2" class="cmp-teaser">
-                        <div class="cmp-teaser__content">
+            <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
+                <div class="cmp-teaser">
+                    <div class="cmp-teaser__content">
+                        <a href="${item.pagePath}">
                             <div class="cmp-teaser__action-container" data-sly-test="${item.tag}">
-                                <a class="cmp-teaser__action-link" data-cmp-clickable="" href="#">${item.tag}</a>
+                                ${item.tag}
                             </div>
-                            <p class="cmp-teaser__pretitle">
-                                <sly data-sly-test="${item.publishDate}">${item.publishDate}</sly>
+                            <p class="cmp-teaser__pretitle" data-sly-test="${item.publishDate}">
+                                ${item.publishDate}
                             </p>
-                            <h3 class="cmp-teaser__title">
+                            <h3 class="cmp-teaser__title" data-sly-test="${item.title}">
                                 ${item.title}
                             </h3>
-                        </div>
-                        <div class="cmp-teaser__image">
-                            <div data-cmp-is="image" class="cmp-image">
+                        </a>
+                    </div>
+                    <div class="cmp-teaser__image">
+                        <div data-cmp-is="image" class="cmp-image">
+                            <a href="${item.pagePath}">
                                 <img src="${item.fileReference}" loading="lazy" class="cmp-image__image"
                                      itemprop="contentUrl" width="760" height="507"
                                      alt="Alt Text">
-                            </div>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </a>
+            </div>
         </div>
     </div>
 </sly>

@@ -32,7 +32,7 @@ public class ArticleModel {
     private String title;
 
     @Inject
-    private String[] articleTags;
+    private String articleTag;
 
     @SlingObject
     ResourceResolver resolver;
@@ -61,13 +61,17 @@ public class ArticleModel {
         this.title = title;
     }
 
-    public String[] getArticleTags() {
-        TagManager tagManager = resolver.adaptTo(TagManager.class);
-        return new String[] {tagManager.resolve(articleTags[0]).getTitle()};
+    public String getArticleTag() {
+        String tag = null;
+        if(null != articleTag){
+            TagManager tagManager = resolver.adaptTo(TagManager.class);
+            tag = tagManager.resolve(articleTag).getTitle();
+        }
+        return tag;
     }
 
-    public void setArticleTags(String[] pageTags) {
-        this.articleTags = pageTags;
+    public void setArticleTag(String articleTag) {
+        this.articleTag = articleTag;
     }
 
     public String getPublishDate() {

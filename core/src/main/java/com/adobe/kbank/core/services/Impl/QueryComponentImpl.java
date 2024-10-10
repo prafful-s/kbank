@@ -33,10 +33,11 @@ public class QueryComponentImpl implements QueryComponent {
     @Reference
     ResourceResolverFactory resourceResolverFactory;
 
-    public ArrayList<Map<String, String>> getEventsList (String parentPage, String limit, String oderBy) {
+    @Override
+    public ArrayList<Map<String, String>> getArticlesList (String parentPage, String limit, String oderBy) {
         ArrayList<Map<String, String>> list = new ArrayList<>();
         try {
-            log.info("getEventsList method started");
+            log.info("getArticlesList method started");
             ResourceResolver resolver = resourceResolverFactory.getServiceResourceResolver(Collections.singletonMap(ResourceResolverFactory.SUBSERVICE, "read-write-service"));
             Map<String, String> map = new HashMap<>();
             map.put("path", parentPage);
@@ -62,8 +63,55 @@ public class QueryComponentImpl implements QueryComponent {
                 if(null != articleModel.getPublishDate()){
                     objMap.put("publishDate", articleModel.getPublishDate());
                 }
-                if(null != articleModel.getArticleTags() && articleModel.getArticleTags().length > 0){
-                    objMap.put("tag", articleModel.getArticleTags()[0]);
+                if(null != articleModel.getArticleTag() ){
+                    objMap.put("tag", articleModel.getArticleTag());
+                }
+                PageManager pageManager = resolver.adaptTo(PageManager.class);
+                Page currentPage = pageManager.getContainingPage(resource);
+                objMap.put("pagePath", currentPage.getPath());
+                log.info("map associated with article {}", objMap);
+                list.add(objMap);
+            }
+        } catch (LoginException | RepositoryException e) {
+            log.error("Login Exception has occurred {}", e.getMessage());
+        }
+        return list;
+    }
+
+    @Override
+    public ArrayList<Map<String, String>> getArticlesListBasedOnTags(String parentPage, String limit, String oderBy, String tag) {
+        ArrayList<Map<String, String>> list = new ArrayList<>();
+        try {
+            log.info("getArticlesListBasedOnTags method started");
+            ResourceResolver resolver = resourceResolverFactory.getServiceResourceResolver(Collections.singletonMap(ResourceResolverFactory.SUBSERVICE, "read-write-service"));
+            Map<String, String> map = new HashMap<>();
+            map.put("path", parentPage);
+            map.put("type", "nt:unstructured");
+            map.put("1_property", "sling:resourceType");
+            map.put("1_property.value", "kbank/components/article");
+            map.put("2_property", "articleTag");
+            map.put("2_property.value", tag);
+            map.put("orderby", "@jcr:lastModified");
+            map.put("orderby.sort", oderBy);
+            map.put("p.limit", limit);
+            log.info("map value check {}", map);
+            Query query = builder.createQuery(PredicateGroup.create(map), resolver.adaptTo(Session.class));
+            SearchResult result = query.getResult();
+            int hitsPerPage = result.getHits().size();
+            log.info("getEventsList method ends with hits count {}", hitsPerPage);
+            for(Hit hit : result.getHits()){
+                log.info("individual hit path {}", hit.getPath());
+                HashMap<String, String> objMap = new HashMap<>();
+                Resource resource = resolver.getResource(hit.getPath());
+                ArticleModel articleModel = resource.adaptTo(ArticleModel.class);
+                objMap.put("title", articleModel.getTitle());
+                objMap.put("description", articleModel.getDescription());
+                objMap.put("fileReference", articleModel.getFileReference());
+                if(null != articleModel.getPublishDate()){
+                    objMap.put("publishDate", articleModel.getPublishDate());
+                }
+                if(null != articleModel.getArticleTag()){
+                    objMap.put("tag", articleModel.getArticleTag());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);

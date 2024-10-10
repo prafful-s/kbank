@@ -1,7 +1,7 @@
 <sly data-sly-template.articledata>
     <sly data-sly-use.article="com.adobe.kbank.core.models.ArticleModel">
         <div class="kbank-icons">
-            <sly data-sly-test="${article.articleTags}">${article.articleTags}</sly>
+            <sly data-sly-test="${article.articleTag}">${article.articleTag}</sly>
             <sly data-sly-test="${article.publishDate}">${article.publishDate}</sly>
             <a href="#">share</a>
         </div>

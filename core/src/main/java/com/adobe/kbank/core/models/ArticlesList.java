@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 @Model(adaptables = Resource.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
-public class ListArticles {
+public class ArticlesList {
 
     private final Logger log = LoggerFactory.getLogger(this.getClass());
 
@@ -33,16 +33,22 @@ public class ListArticles {
     @Default(values = {"-1"})
     private String maxItems;
 
+    @Inject
+    private String articleTag;
+
     @OSGiService
     QueryComponent queryComponent;
 
     @PostConstruct
-    protected void post(){
+    protected void post() {
         log.info("parentPage path {}", parentPage);
         log.info("sortOrder path {}", sortOrder);
         log.info("maxItems path {}", maxItems);
-        objectList = queryComponent.getEventsList(parentPage, maxItems, sortOrder);
-        for(Map<String, String> indMap : objectList){
+        if(null != articleTag)
+            objectList = queryComponent.getArticlesListBasedOnTags(parentPage, maxItems, sortOrder, articleTag);
+        else
+            objectList = queryComponent.getArticlesList(parentPage, maxItems, sortOrder);
+        for (Map<String, String> indMap : objectList) {
             log.info("Map received {}", indMap);
         }
     }

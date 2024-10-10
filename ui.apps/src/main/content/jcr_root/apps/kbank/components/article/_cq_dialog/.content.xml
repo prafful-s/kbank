@@ -133,14 +133,14 @@
                                                             jcr:primaryType="nt:unstructured"
                                                             allowBulkEdit="{Boolean}false"/>
                                                     </publishDate>
-                                                    <articleTags
+                                                    <articleTag
                                                         cq:showOnCreate="{Boolean}true"
                                                         jcr:primaryType="nt:unstructured"
                                                         sling:resourceType="cq/gui/components/coral/common/form/tagfield"
                                                         fieldLabel="Tags"
                                                         metaType="tags"
                                                         multiple="{Boolean}false"
-                                                        name="./articleTags"/>
+                                                        name="./articleTag"/>
                                                 </items>
                                             </timeAndTags>
                                         </items>
