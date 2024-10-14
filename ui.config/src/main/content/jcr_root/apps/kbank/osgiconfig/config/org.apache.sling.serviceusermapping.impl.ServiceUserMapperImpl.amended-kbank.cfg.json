@@ -1,0 +1,3 @@
+{
+  "user.mapping": "kbank.core:read-write-service=[read-write-service]"
+}
