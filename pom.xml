@@ -71,7 +71,7 @@
             
     <frontend-maven-plugin.version>1.12.0</frontend-maven-plugin.version>
             
-    <core.wcm.components.version>2.19.0</core.wcm.components.version>
+    <core.wcm.components.version>2.26.0</core.wcm.components.version>
             
     <bnd.version>5.1.2</bnd.version>
             
@@ -79,7 +79,7 @@
             
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
             
-    <aem.sdk.api>2024.7.17258.20240726T172406Z-240700</aem.sdk.api>
+    <aem.sdk.api>2024.10.18175.20241010T124406Z-240900</aem.sdk.api>
             
     <aemanalyser.version>1.4.10</aemanalyser.version>
             
@@ -546,7 +546,7 @@ Bundle-DocURL:
                         
         <!-- AEM Analyser Plugin -->
                         
-        <plugin>
+        <!--plugin>
                               
           <groupId>com.adobe.aem</groupId>
                               
@@ -556,7 +556,7 @@ Bundle-DocURL:
                               
           <extensions>true</extensions>
                           
-        </plugin>
+        </plugin-->
                         
         <!-- Content Package Plugin -->
                         
@@ -1091,6 +1091,12 @@ Bundle-DocURL:
                         
         <scope>test</scope>
                     
+      </dependency>
+      <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>1.8.3</version>
+                <scope>provided</scope>
       </dependency>
               
     </dependencies>

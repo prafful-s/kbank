@@ -44,6 +44,8 @@
                         <configuration>
                             <bnd><![CDATA[
 Import-Package: javax.annotation;version=0.0.0,*
+                                ]]><![CDATA[
+Export-Package: org.jsoup.*;version=1.8.3
                                 ]]></bnd>
                         </configuration>
                     </execution>
@@ -139,6 +141,12 @@ Import-Package: javax.annotation;version=0.0.0,*
             <artifactId>org.apache.sling.models.impl</artifactId>
             <version>1.4.4</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.8.3</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 </project>
