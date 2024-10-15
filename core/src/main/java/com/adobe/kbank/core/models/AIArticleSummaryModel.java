@@ -5,12 +5,16 @@ import java.util.List;
 import java.util.Map;
 
 import javax.inject.Inject;
+import javax.inject.Named;
 
+import com.adobe.kbank.core.services.ArticleConfig;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.models.annotations.Default;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
+import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.SlingObject;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -28,15 +32,10 @@ import com.adobe.kbank.core.util.NativeHttpUtils;
 public class AIArticleSummaryModel {
 
 	private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
-	private final String CLIENT_ID = "sv-ai-poc";
-	private final String CLIENT_SECRET = "s8e-SbPf9N115qXWfjFLDjSMpnJZT9UMKawK";
-	private final String GRANT_TYPE = "authorization_code";
-	private final String TOKEN_FIRE_FALL = "https://ims-na1-stg1.adobelogin.com/ims/token/v2";
-	private final String CODE = "eyJhbGciOiJSUzI1NiIsIng1dSI6Imltc19uYTEtc3RnMS1rZXktcGFjLTEuY2VyIiwia2lkIjoiaW1zX25hMS1zdGcxLWtleS1wYWMtMSIsIml0dCI6InBhYyJ9.eyJpZCI6InN2LWFpLXBvY19zdGciLCJ0eXBlIjoiYXV0aG9yaXphdGlvbl9jb2RlIiwiY2xpZW50X2lkIjoic3YtYWktcG9jIiwidXNlcl9pZCI6InN2LWFpLXBvY0BBZG9iZUlEIiwiYXMiOiJpbXMtbmExLXN0ZzEiLCJvdG8iOmZhbHNlLCJzY29wZSI6InN5c3RlbSIsImNyZWF0ZWRfYXQiOiIxNjg5MzM0NjkwNzUwIn0.I2iTqcbPfxcoxYLzeJNjtV6_zdhJL44jYEsM13LpRaKXJcXZn7oiz24I8bgvqYIu06jOMtkDrFKnAHRf8kYOnYLDz8w_WnbrnNCg3Imx5-cKtCY15toykT1ldD5iX2kdGqw4jMn2cUSiHeRLu2SibGQKGA6m1utkwf4GEDF-I02Xd42JEZcy7jV5-zaunHp00ClObJHwJ_dJXFS66LE3a3XQSdEYCigB_PTeMsOMHmukunqh5BHhfhYWXFHX0dmZYp07_ZVNABSc5TntcTUax3_a_Mcncez1dHkdqSCzzOtyHmqec00Utj5kX-GFvzm1pD9_L1u55wRgoKgGArekOw";
-	
-	private String accessToken = "";
+	private String accessToken = StringUtils.EMPTY;
 	
 	@Inject
+	@Named("articlepages")
 	private List<String> articlePages;
 
 	private String summary;
@@ -47,6 +46,9 @@ public class AIArticleSummaryModel {
 
 	@SlingObject
 	ResourceResolver resolver;
+
+	@OSGiService
+	ArticleConfig articleConfig;
 
 	public List<String> getArticlePages() {
 		return articlePages;
@@ -68,7 +70,7 @@ public class AIArticleSummaryModel {
 
         JSONObject message = new JSONObject();
         message.put("role", "system");
-        message.put("content", "Give me a summary of the article on from given text in approximately "+numberOfWords+ ": ");
+        message.put("content", "Give me a summary of the article on from given text in approximately "+numberOfWords+ ": " + sbForSummary);
         
         JSONArray messagesArray = new JSONArray();
         messagesArray.put(message);
@@ -134,11 +136,12 @@ public class AIArticleSummaryModel {
 		StringBuilder sb = new StringBuilder();
 		try {
 			for(String articleURL : articlePages) {
+				LOGGER.info("Article Page URL {}", articleURL);
 				Document doc;
 				doc = Jsoup.connect(articleURL).get();
-				Element article = doc.select("article").first();
+				Element article = doc.select("section").first();
 				if (article != null) {
-					Elements elements = article.select("p, div");
+					Elements elements = article.select("h2, p");
 	                for (Element element : elements) {
 	                    String text = element.text().trim();
 	                    if (!text.isEmpty()) {
@@ -152,19 +155,20 @@ public class AIArticleSummaryModel {
 		} catch (Exception e) {
 			LOGGER.error("Exception in getSummary",e);
 		}
+		LOGGER.info("Summary from tags {}", sb);
 		return sb;
 	}
 	
-	private String getFireFallAccessToken() { 		
+	private String getFireFallAccessToken() {
 		Map<String, String> headers = new HashMap<>();
 		
         Map<String, String> params = new HashMap<>();
-        params.put("client_id", CLIENT_ID);
-        params.put("client_secret", CLIENT_SECRET);
-        params.put("grant_type", GRANT_TYPE);
-        params.put("code", CODE);
+        params.put("client_id", articleConfig.getClientID());
+        params.put("client_secret", articleConfig.getClientSecret());
+        params.put("grant_type", "authorization_code");
+        params.put("code", articleConfig.getAccessToken());
         String contentType = "application/x-www-form-urlencoded";
-        String response = NativeHttpUtils.executePOST(headers, params, TOKEN_FIRE_FALL, contentType);
+        String response = NativeHttpUtils.executePOST(headers, params, articleConfig.getFireFallURL(), contentType);
         if(isValidJson(response)) {
         	 JSONObject jsonObj = new JSONObject(response);
         	 accessToken = jsonObj.getString("access_token");

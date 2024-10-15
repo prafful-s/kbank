@@ -1,0 +1,4 @@
+<sly data-sly-use.listNewsEvent="com.adobe.kbank.core.models.AIArticleSummaryModel">
+    <div data-sly-test="${listNewsEvent.summary}">${listNewsEvent.summary}</div>
+    <div data-sly-test="${!listNewsEvent.summary}"><h3>No content to be displayed.</h3></div>
+</sly>
