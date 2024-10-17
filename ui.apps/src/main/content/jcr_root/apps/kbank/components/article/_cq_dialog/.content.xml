@@ -141,8 +141,82 @@
                                                         metaType="tags"
                                                         multiple="{Boolean}false"
                                                         name="./articleTag"/>
+                                                    <showArticleTag
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                        fieldLabel="Show Article tag at article level"
+                                                        name="./showArticleTag">
+                                                        <granite:data
+                                                            jcr:primaryType="nt:unstructured"/>
+                                                        <items
+                                                            jcr:primaryType="nt:unstructured">
+                                                            <no
+                                                                granite:hide="${cqDesign.disableChildren}"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                text="No"
+                                                                value="no"/>
+                                                            <yes
+                                                                granite:hide="${cqDesign.disableChildren}"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                text="Yes"
+                                                                value="yes"/>
+                                                        </items>
+                                                    </showArticleTag>
+                                                    <articleReadTime
+                                                        cq:showOnCreate="{Boolean}true"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Article Read Time"
+                                                        name="./articleReadTime"/>
+                                                    <hashTagList
+                                                        cq:showOnCreate="{Boolean}true"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="# Tag list"
+                                                        name="./hashTagList"/>
+                                                    <showHashTag
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                        fieldLabel="Show # tag at article level"
+                                                        name="./showHashTag">
+                                                        <granite:data
+                                                            jcr:primaryType="nt:unstructured"/>
+                                                        <items
+                                                            jcr:primaryType="nt:unstructured">
+                                                            <no
+                                                                granite:hide="${cqDesign.disableChildren}"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                text="No"
+                                                                value="no"/>
+                                                            <yes
+                                                                granite:hide="${cqDesign.disableChildren}"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                text="Yes"
+                                                                value="yes"/>
+                                                        </items>
+                                                    </showHashTag>
                                                 </items>
                                             </timeAndTags>
+                                            <excludeFromList
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Exclude current article from Article List"
+                                                name="./excludeFromList">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"/>
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <yes
+                                                        granite:hide="${cqDesign.disableChildren}"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Yes"
+                                                        value="yes"/>
+                                                    <no
+                                                        granite:hide="${cqDesign.disableChildren}"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="No"
+                                                        value="no"/>
+                                                </items>
+                                            </excludeFromList>
                                         </items>
                                     </column>
                                 </items>

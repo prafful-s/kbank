@@ -3,6 +3,7 @@ package com.adobe.kbank.core.models;
 import com.day.cq.tagging.TagManager;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.models.annotations.Default;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.SlingObject;
@@ -33,6 +34,18 @@ public class ArticleModel {
 
     @Inject
     private String articleTag;
+
+    @Inject
+    private String articleReadTime;
+
+    @Inject
+    private String hashTagList;
+
+    @Inject
+    private String showHashTag;
+
+    @Inject
+    private String showArticleTag;
 
     @SlingObject
     ResourceResolver resolver;
@@ -90,5 +103,37 @@ public class ArticleModel {
 
     public void setPublishDate(String publishDate) {
         this.publishDate = publishDate;
+    }
+
+    public String getHashTagList() {
+        return hashTagList;
+    }
+
+    public void setHashTagList(String hashTagList) {
+        this.hashTagList = hashTagList;
+    }
+
+    public String getArticleReadTime() {
+        return articleReadTime;
+    }
+
+    public void setArticleReadTime(String articleReadTime) {
+        this.articleReadTime = articleReadTime;
+    }
+
+    public String getShowHashTag() {
+        return showHashTag;
+    }
+
+    public void setShowHashTag(String showHashTag) {
+        this.showHashTag = showHashTag;
+    }
+
+    public String getShowArticleTag() {
+        return showArticleTag;
+    }
+
+    public void setShowArticleTag(String showArticleTag) {
+        this.showArticleTag = showArticleTag;
     }
 }

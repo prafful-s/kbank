@@ -1,9 +1,9 @@
 <sly data-sly-template.articledata>
     <sly data-sly-use.article="com.adobe.kbank.core.models.ArticleModel">
         <div class="kbank-icons">
-            <sly data-sly-test="${article.articleTag}">${article.articleTag}</sly>
-            <sly data-sly-test="${article.publishDate}">${article.publishDate}</sly>
-            <a href="#">share</a>
+            <div data-sly-test="${article.showArticleTag == 'yes'}">${article.articleTag}</div>
+            <div data-sly-test="${article.publishDate}">${article.publishDate}</div>
+            <div data-sly-test="${article.articleReadTime}">${article.articleReadTime}</div>
         </div>
     </sly>
 </sly>

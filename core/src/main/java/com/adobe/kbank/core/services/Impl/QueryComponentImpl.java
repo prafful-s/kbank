@@ -18,6 +18,7 @@ import org.osgi.service.component.annotations.Reference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.inject.Inject;
 import javax.jcr.RepositoryException;
 import javax.jcr.Session;
 import java.util.*;
@@ -42,8 +43,10 @@ public class QueryComponentImpl implements QueryComponent {
             Map<String, String> map = new HashMap<>();
             map.put("path", parentPage);
             map.put("type", "nt:unstructured");
-            map.put("property", "sling:resourceType");
-            map.put("property.value", "kbank/components/article");
+            map.put("1_property", "sling:resourceType");
+            map.put("1_property.value", "kbank/components/article");
+            map.put("2_property", "excludeFromList");
+            map.put("2_property.value", "no");
             map.put("orderby", "@jcr:lastModified");
             map.put("orderby.sort", oderBy);
             map.put("p.limit", limit);
@@ -65,6 +68,9 @@ public class QueryComponentImpl implements QueryComponent {
                 }
                 if(null != articleModel.getArticleTag() ){
                     objMap.put("tag", articleModel.getArticleTag());
+                }
+                if(null != articleModel.getHashTagList() ){
+                    objMap.put("hashTagList", articleModel.getHashTagList());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);
@@ -91,6 +97,8 @@ public class QueryComponentImpl implements QueryComponent {
             map.put("1_property.value", "kbank/components/article");
             map.put("2_property", "articleTag");
             map.put("2_property.value", tag);
+            map.put("3_property", "excludeFromList");
+            map.put("3_property.value", "no");
             map.put("orderby", "@jcr:lastModified");
             map.put("orderby.sort", oderBy);
             map.put("p.limit", limit);
@@ -112,6 +120,9 @@ public class QueryComponentImpl implements QueryComponent {
                 }
                 if(null != articleModel.getArticleTag()){
                     objMap.put("tag", articleModel.getArticleTag());
+                }
+                if(null != articleModel.getHashTagList() ){
+                    objMap.put("hashTagList", articleModel.getHashTagList());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);

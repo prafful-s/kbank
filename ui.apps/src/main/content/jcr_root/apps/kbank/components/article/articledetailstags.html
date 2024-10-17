@@ -1,0 +1,5 @@
+<sly data-sly-template.articlehashtagdata>
+    <sly data-sly-use.article="com.adobe.kbank.core.models.ArticleModel">
+        <div class="kbank-hashtags" data-sly-test="${article.showHashTag == 'yes'}">${article.hashTagList}</div>
+    </sly>
+</sly>
