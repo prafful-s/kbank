@@ -70,7 +70,7 @@ public class AIArticleSummaryModel {
 
         JSONObject message = new JSONObject();
         message.put("role", "system");
-        message.put("content", "Give me a summary of the article on from given text in approximately "+numberOfWords+ ": " + sbForSummary);
+        message.put("content", "Give me a summary of the article on from given text in approximately "+numberOfWords+ " words: " + sbForSummary);
         
         JSONArray messagesArray = new JSONArray();
         messagesArray.put(message);
