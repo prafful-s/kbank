@@ -9,6 +9,8 @@ import com.day.cq.search.result.Hit;
 import com.day.cq.search.result.SearchResult;
 import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.PageManager;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import org.apache.sling.api.resource.LoginException;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
@@ -18,7 +20,6 @@ import org.osgi.service.component.annotations.Reference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.inject.Inject;
 import javax.jcr.RepositoryException;
 import javax.jcr.Session;
 import java.util.*;
@@ -54,7 +55,7 @@ public class QueryComponentImpl implements QueryComponent {
             Query query = builder.createQuery(PredicateGroup.create(map), resolver.adaptTo(Session.class));
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
-            log.info("getEventsList method ends with hits count {}", hitsPerPage);
+            log.info("hits count for getArticlesList {}", hitsPerPage);
             for(Hit hit : result.getHits()){
                 log.info("individual hit path {}", hit.getPath());
                 HashMap<String, String> objMap = new HashMap<>();
@@ -106,7 +107,7 @@ public class QueryComponentImpl implements QueryComponent {
             Query query = builder.createQuery(PredicateGroup.create(map), resolver.adaptTo(Session.class));
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
-            log.info("getEventsList method ends with hits count {}", hitsPerPage);
+            log.info("hits count for getArticlesListBasedOnTags {}", hitsPerPage);
             for(Hit hit : result.getHits()){
                 log.info("individual hit path {}", hit.getPath());
                 HashMap<String, String> objMap = new HashMap<>();
@@ -128,6 +129,62 @@ public class QueryComponentImpl implements QueryComponent {
                 Page currentPage = pageManager.getContainingPage(resource);
                 objMap.put("pagePath", currentPage.getPath());
                 log.info("map associated with article {}", objMap);
+                list.add(objMap);
+            }
+        } catch (LoginException | RepositoryException e) {
+            log.error("Login Exception has occurred {}", e.getMessage());
+        }
+        return list;
+    }
+
+    @Override
+    public JsonArray getRecommendedArticlesList(String parentPage, String limit, String tag) {
+        JsonArray list = new JsonArray();
+        try {
+            log.info("getRecommendedArticlesList method started");
+            ResourceResolver resolver = resourceResolverFactory.getServiceResourceResolver(Collections.singletonMap(ResourceResolverFactory.SUBSERVICE, "read-write-service"));
+            Map<String, String> map = new HashMap<>();
+            map.put("path", parentPage);
+            map.put("type", "nt:unstructured");
+            map.put("1_property", "sling:resourceType");
+            map.put("1_property.value", "kbank/components/article");
+            if(null != tag) {
+                map.put("2_property", "articleTag");
+                map.put("2_property.value", tag);
+            }
+            map.put("3_property", "excludeFromList");
+            map.put("3_property.value", "no");
+            map.put("orderby", "@jcr:lastModified");
+            map.put("orderby.sort", "desc");
+            map.put("p.limit", limit);
+            log.info("search map value check {}", map);
+            Query query = builder.createQuery(PredicateGroup.create(map), resolver.adaptTo(Session.class));
+            SearchResult result = query.getResult();
+            int hitsPerPage = result.getHits().size();
+            log.info("hits counts for getRecommendedArticlesList {}", hitsPerPage);
+            for(Hit hit : result.getHits()){
+                log.info("individual hit path {}", hit.getPath());
+                JsonObject objMap = new JsonObject();
+                Resource resource = resolver.getResource(hit.getPath());
+                ArticleModel articleModel = resource.adaptTo(ArticleModel.class);
+                objMap.addProperty("title", articleModel.getTitle());
+                if(null != articleModel.getDescription()){
+                    objMap.addProperty("description", articleModel.getDescription());
+                }
+                objMap.addProperty("fileReference", articleModel.getFileReference());
+                if(null != articleModel.getPublishDate()){
+                    objMap.addProperty("publishDate", articleModel.getPublishDate());
+                }
+                if(null != articleModel.getArticleTag()){
+                    objMap.addProperty("tag", articleModel.getArticleTag());
+                }
+                if(null != articleModel.getHashTagList() ){
+                    objMap.addProperty("hashTagList", articleModel.getHashTagList());
+                }
+                PageManager pageManager = resolver.adaptTo(PageManager.class);
+                Page currentPage = pageManager.getContainingPage(resource);
+                objMap.addProperty("pagePath", currentPage.getPath());
+                log.info("JsonObject associated with article {}", objMap);
                 list.add(objMap);
             }
         } catch (LoginException | RepositoryException e) {

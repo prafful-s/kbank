@@ -41,9 +41,10 @@ public class ArticlesList {
 
     @PostConstruct
     protected void post() {
-        log.info("parentPage path {}", parentPage);
-        log.info("sortOrder path {}", sortOrder);
-        log.info("maxItems path {}", maxItems);
+        log.info("parentPage path value {}", parentPage);
+        log.info("sortOrder value {}", sortOrder);
+        log.info("maxItems value {}", maxItems);
+        log.info("articleTag value {}", articleTag);
         if(null != articleTag)
             objectList = queryComponent.getArticlesListBasedOnTags(parentPage, maxItems, sortOrder, articleTag);
         else
