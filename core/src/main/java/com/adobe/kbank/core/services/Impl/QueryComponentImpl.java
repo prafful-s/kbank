@@ -11,6 +11,7 @@ import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.PageManager;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.sling.api.resource.LoginException;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
@@ -83,6 +84,38 @@ public class QueryComponentImpl implements QueryComponent {
             log.error("Login Exception has occurred {}", e.getMessage());
         }
         return list;
+    }
+
+    @Override
+    public String getArticlesResourcePath(String parentPage) {
+        String resourcePath = StringUtils.EMPTY;
+        try {
+            log.info("getArticlesResourcePath method started");
+            ResourceResolver resolver = resourceResolverFactory.getServiceResourceResolver(Collections.singletonMap(ResourceResolverFactory.SUBSERVICE, "read-write-service"));
+            Map<String, String> map = new HashMap<>();
+            map.put("path", parentPage);
+            map.put("type", "nt:unstructured");
+            map.put("1_property", "sling:resourceType");
+            map.put("1_property.value", "kbank/components/article");
+            map.put("2_property", "excludeFromList");
+            map.put("2_property.value", "no");
+            map.put("p.limit", "1");
+            log.info("map value check {}", map);
+            Query query = builder.createQuery(PredicateGroup.create(map), resolver.adaptTo(Session.class));
+            SearchResult result = query.getResult();
+            int hitsPerPage = result.getHits().size();
+            log.info("hits count for getArticlesResourcePath {}", hitsPerPage);
+            for(Hit hit : result.getHits()){
+                log.info("individual hit path {}", hit.getPath());
+                resourcePath = hit.getPath();
+                Resource resource = resolver.getResource(hit.getPath());
+                PageManager pageManager = resolver.adaptTo(PageManager.class);
+                Page currentPage = pageManager.getContainingPage(resource);
+            }
+        } catch (LoginException | RepositoryException e) {
+            log.error("Login Exception has occurred {}", e.getMessage());
+        }
+        return resourcePath;
     }
 
     @Override
@@ -183,7 +216,7 @@ public class QueryComponentImpl implements QueryComponent {
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);
-                objMap.addProperty("pagePath", currentPage.getPath());
+                objMap.addProperty("pagePath", "/content/rm-intranet/language-masters/en/article-details.html?refArticle=" + currentPage.getPath());
                 log.info("JsonObject associated with article {}", objMap);
                 list.add(objMap);
             }

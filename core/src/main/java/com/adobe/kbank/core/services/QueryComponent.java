@@ -9,6 +9,8 @@ public interface QueryComponent {
 
     ArrayList<Map<String, String>> getArticlesList (String parentPage, String limit, String oderBy);
 
+    String getArticlesResourcePath(String parentPage);
+
     ArrayList<Map<String, String>> getArticlesListBasedOnTags (String parentPage, String limit, String oderBy, String articleTag);
 
     JsonArray getRecommendedArticlesList(String parentPage, String limit, String tag);
