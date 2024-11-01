@@ -37,7 +37,7 @@ public class QueryComponentImpl implements QueryComponent {
     ResourceResolverFactory resourceResolverFactory;
 
     @Override
-    public ArrayList<Map<String, String>> getArticlesList (String parentPage, String limit, String oderBy) {
+    public ArrayList<Map<String, String>> getArticlesList(String parentPage, String limit, String oderBy, String resourcePath) {
         ArrayList<Map<String, String>> list = new ArrayList<>();
         try {
             log.info("getArticlesList method started");
@@ -57,7 +57,7 @@ public class QueryComponentImpl implements QueryComponent {
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
             log.info("hits count for getArticlesList {}", hitsPerPage);
-            for(Hit hit : result.getHits()){
+            for (Hit hit : result.getHits()) {
                 log.info("individual hit path {}", hit.getPath());
                 HashMap<String, String> objMap = new HashMap<>();
                 Resource resource = resolver.getResource(hit.getPath());
@@ -65,23 +65,27 @@ public class QueryComponentImpl implements QueryComponent {
                 objMap.put("title", articleModel.getTitle());
                 objMap.put("description", articleModel.getDescription());
                 objMap.put("fileReference", articleModel.getFileReference());
-                if(null != articleModel.getPublishDate()){
+                if (null != articleModel.getPublishDate()) {
                     objMap.put("publishDate", articleModel.getPublishDate());
                 }
-                if(null != articleModel.getArticleTag() ){
+                if (null != articleModel.getArticleTag()) {
                     objMap.put("tag", articleModel.getArticleTag());
                 }
-                if(null != articleModel.getHashTagList() ){
+                if (null != articleModel.getHashTagList()) {
                     objMap.put("hashTagList", articleModel.getHashTagList());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);
-                objMap.put("pagePath", currentPage.getPath());
+                if (null != resourcePath && resourcePath.contains("/content/rm-intranet/")) {
+                    objMap.put("pagePath", "/content/rm-intranet/language-masters/en/article-details.html?refArticle=" + currentPage.getPath());
+                } else {
+                    objMap.put("pagePath", currentPage.getPath());
+                }
                 log.info("map associated with article {}", objMap);
                 list.add(objMap);
             }
         } catch (LoginException | RepositoryException e) {
-            log.error("Login Exception has occurred {}", e.getMessage());
+            log.error("Exception has occurred {}", e.getMessage());
         }
         return list;
     }
@@ -105,21 +109,18 @@ public class QueryComponentImpl implements QueryComponent {
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
             log.info("hits count for getArticlesResourcePath {}", hitsPerPage);
-            for(Hit hit : result.getHits()){
+            for (Hit hit : result.getHits()) {
                 log.info("individual hit path {}", hit.getPath());
                 resourcePath = hit.getPath();
-                Resource resource = resolver.getResource(hit.getPath());
-                PageManager pageManager = resolver.adaptTo(PageManager.class);
-                Page currentPage = pageManager.getContainingPage(resource);
             }
         } catch (LoginException | RepositoryException e) {
-            log.error("Login Exception has occurred {}", e.getMessage());
+            log.error("Exception has occurred {}", e.getMessage());
         }
         return resourcePath;
     }
 
     @Override
-    public ArrayList<Map<String, String>> getArticlesListBasedOnTags(String parentPage, String limit, String oderBy, String tag) {
+    public ArrayList<Map<String, String>> getArticlesListBasedOnTags(String parentPage, String limit, String oderBy, String tag, String resourcePath) {
         ArrayList<Map<String, String>> list = new ArrayList<>();
         try {
             log.info("getArticlesListBasedOnTags method started");
@@ -141,7 +142,7 @@ public class QueryComponentImpl implements QueryComponent {
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
             log.info("hits count for getArticlesListBasedOnTags {}", hitsPerPage);
-            for(Hit hit : result.getHits()){
+            for (Hit hit : result.getHits()) {
                 log.info("individual hit path {}", hit.getPath());
                 HashMap<String, String> objMap = new HashMap<>();
                 Resource resource = resolver.getResource(hit.getPath());
@@ -149,23 +150,27 @@ public class QueryComponentImpl implements QueryComponent {
                 objMap.put("title", articleModel.getTitle());
                 objMap.put("description", articleModel.getDescription());
                 objMap.put("fileReference", articleModel.getFileReference());
-                if(null != articleModel.getPublishDate()){
+                if (null != articleModel.getPublishDate()) {
                     objMap.put("publishDate", articleModel.getPublishDate());
                 }
-                if(null != articleModel.getArticleTag()){
+                if (null != articleModel.getArticleTag()) {
                     objMap.put("tag", articleModel.getArticleTag());
                 }
-                if(null != articleModel.getHashTagList() ){
+                if (null != articleModel.getHashTagList()) {
                     objMap.put("hashTagList", articleModel.getHashTagList());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
                 Page currentPage = pageManager.getContainingPage(resource);
-                objMap.put("pagePath", currentPage.getPath());
+                if (null != resourcePath && resourcePath.contains("/content/rm-intranet/")) {
+                    objMap.put("pagePath", "/content/rm-intranet/language-masters/en/article-details.html?refArticle=" + currentPage.getPath());
+                } else {
+                    objMap.put("pagePath", currentPage.getPath());
+                }
                 log.info("map associated with article {}", objMap);
                 list.add(objMap);
             }
         } catch (LoginException | RepositoryException e) {
-            log.error("Login Exception has occurred {}", e.getMessage());
+            log.error("Exception has occurred {}", e.getMessage());
         }
         return list;
     }
@@ -181,7 +186,7 @@ public class QueryComponentImpl implements QueryComponent {
             map.put("type", "nt:unstructured");
             map.put("1_property", "sling:resourceType");
             map.put("1_property.value", "kbank/components/article");
-            if(null != tag) {
+            if (null != tag) {
                 map.put("2_property", "articleTag");
                 map.put("2_property.value", tag);
             }
@@ -195,23 +200,23 @@ public class QueryComponentImpl implements QueryComponent {
             SearchResult result = query.getResult();
             int hitsPerPage = result.getHits().size();
             log.info("hits counts for getRecommendedArticlesList {}", hitsPerPage);
-            for(Hit hit : result.getHits()){
+            for (Hit hit : result.getHits()) {
                 log.info("individual hit path {}", hit.getPath());
                 JsonObject objMap = new JsonObject();
                 Resource resource = resolver.getResource(hit.getPath());
                 ArticleModel articleModel = resource.adaptTo(ArticleModel.class);
                 objMap.addProperty("title", articleModel.getTitle());
-                if(null != articleModel.getDescription()){
+                if (null != articleModel.getDescription()) {
                     objMap.addProperty("description", articleModel.getDescription());
                 }
                 objMap.addProperty("fileReference", articleModel.getFileReference());
-                if(null != articleModel.getPublishDate()){
+                if (null != articleModel.getPublishDate()) {
                     objMap.addProperty("publishDate", articleModel.getPublishDate());
                 }
-                if(null != articleModel.getArticleTag()){
+                if (null != articleModel.getArticleTag()) {
                     objMap.addProperty("tag", articleModel.getArticleTag());
                 }
-                if(null != articleModel.getHashTagList() ){
+                if (null != articleModel.getHashTagList()) {
                     objMap.addProperty("hashTagList", articleModel.getHashTagList());
                 }
                 PageManager pageManager = resolver.adaptTo(PageManager.class);
@@ -221,7 +226,7 @@ public class QueryComponentImpl implements QueryComponent {
                 list.add(objMap);
             }
         } catch (LoginException | RepositoryException e) {
-            log.error("Login Exception has occurred {}", e.getMessage());
+            log.error("Exception has occurred {}", e.getMessage());
         }
         return list;
     }

@@ -6,6 +6,7 @@ import org.apache.sling.models.annotations.Default;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.OSGiService;
+import org.apache.sling.models.annotations.injectorspecific.Self;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,16 +40,19 @@ public class ArticlesList {
     @OSGiService
     QueryComponent queryComponent;
 
+    @Self
+    Resource resource;
+
     @PostConstruct
     protected void post() {
         log.info("parentPage path value {}", parentPage);
         log.info("sortOrder value {}", sortOrder);
         log.info("maxItems value {}", maxItems);
         log.info("articleTag value {}", articleTag);
-        if(null != articleTag)
-            objectList = queryComponent.getArticlesListBasedOnTags(parentPage, maxItems, sortOrder, articleTag);
+        if (null != articleTag)
+            objectList = queryComponent.getArticlesListBasedOnTags(parentPage, maxItems, sortOrder, articleTag, resource.getPath());
         else
-            objectList = queryComponent.getArticlesList(parentPage, maxItems, sortOrder);
+            objectList = queryComponent.getArticlesList(parentPage, maxItems, sortOrder, resource.getPath());
         for (Map<String, String> indMap : objectList) {
             log.info("Map received {}", indMap);
         }
