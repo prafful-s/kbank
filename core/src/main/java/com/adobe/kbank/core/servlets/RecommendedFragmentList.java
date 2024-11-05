@@ -34,8 +34,6 @@ public class RecommendedFragmentList extends SlingSafeMethodsServlet {
         String parentPath = req.getParameter("parentPath");
         String tag = req.getParameter("tag");
         String max = req.getParameter("max");
-        parentPath = "/content/dam/kbank/fragments";
-        max="3";
         JsonArray responseJson = fragmentQueryComponent.getRecommendedFragmentListBasedOnTags(parentPath, max, "desc", tag);
         resp.setContentType("application/json");
         resp.getWriter().write(responseJson.toString());
