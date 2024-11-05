@@ -1,60 +1,84 @@
-<sly data-sly-use.listNewsEvent="com.adobe.kbank.core.models.ArticlesList">
-    <div class="cmp-container" data-sly-test="${listNewsEvent.objectList.size > 0 && properties.listFrom=='children'}">
-        <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12"
-             data-sly-list.item=${listNewsEvent.objectList}>
-            <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
-                <div class="cmp-teaser">
-                    <div class="cmp-teaser__content">
-                        <a href="${item.pagePath @ extension='html'}">
-                            <div class="cmp-teaser__action-container" data-sly-test="${item.tag}">
-                                ${item.tag}
-                            </div>
-                            <p class="cmp-teaser__pretitle" data-sly-test="${item.publishDate}">
-                                ${item.publishDate}
-                            </p>
-                            <h3 class="cmp-teaser__title" data-sly-test="${item.title}">
-                                ${item.title}
-                            </h3>
-                            <div data-sly-test="${item.hashTagList}">${item.hashTagList}</div>
-                        </a>
-                    </div>
-                    <div class="cmp-teaser__image">
-                        <div data-cmp-is="image" class="cmp-image">
-                            <a href="${item.pagePath @ extension='html'}">
-                                <img src="${item.fileReference}" loading="lazy" class="cmp-image__image"
-                                     itemprop="contentUrl" width="760" height="507"
-                                     alt="Alt Text">
-                            </a>
+<div class="cmp-container" data-sly-test="${properties.listFrom=='children'}"
+     data-sly-use.listNewsEvent="com.adobe.kbank.core.models.ArticlesList">
+    <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12"
+         data-sly-list.item=${listNewsEvent.objectList}>
+        <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
+            <div class="cmp-teaser">
+                <div class="cmp-teaser__content">
+                    <a href="${item.pagePath @ extension='html'}">
+                        <div class="cmp-teaser__action-container" data-sly-test="${item.tag}">
+                            ${item.tag}
                         </div>
+                        <p class="cmp-teaser__pretitle" data-sly-test="${item.publishDate}">
+                            ${item.publishDate}
+                        </p>
+                        <h3 class="cmp-teaser__title" data-sly-test="${item.title}">
+                            ${item.title}
+                        </h3>
+                        <div data-sly-test="${item.hashTagList}">${item.hashTagList}</div>
+                    </a>
+                </div>
+                <div class="cmp-teaser__image">
+                    <div data-cmp-is="image" class="cmp-image">
+                        <a href="${item.pagePath @ extension='html'}">
+                            <img src="${item.fileReference}" loading="lazy" class="cmp-image__image"
+                                 itemprop="contentUrl" width="760" height="507"
+                                 alt="Alt Text">
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="cmp-container recommended-article-container" data-parentpath="${properties.parentPageForRecommended}"
-         data-maxElement="${properties.maxItems}"
-         data-sly-test="${properties.listFrom=='recommended'}">
-        <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12">
-            <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4 recommended-article-list">
-                <a class="redirect-link" href="https://www.google.com">
-                    <div class="cmp-teaser">
-                        <div class="cmp-teaser__content">
-                            <div class="cmp-teaser__action-container"></div>
-                            <p class="cmp-teaser__pretitle"></p>
-                            <h3 class="cmp-teaser__title"></h3>
-                            <div class="hash-tag-list"></div>
-                        </div>
-                        <div class="cmp-teaser__image">
-                            <div data-cmp-is="image" class="cmp-image">
-                                <img src="//" loading="lazy" class="cmp-image__image"
-                                     itemprop="contentUrl" width="760" height="507"
-                                     alt="Alt Text">
-                            </div>
+</div>
+<div class="cmp-container recommended-article-container" data-parentpath="${properties.parentPageForRecommended}"
+     data-maxElement="${properties.maxItems}"
+     data-sly-test="${properties.listFrom=='recommended'}">
+    <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12">
+        <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4 recommended-article-list">
+            <a class="redirect-link" href="https://www.google.com">
+                <div class="cmp-teaser">
+                    <div class="cmp-teaser__content">
+                        <div class="cmp-teaser__action-container"></div>
+                        <p class="cmp-teaser__pretitle"></p>
+                        <h3 class="cmp-teaser__title"></h3>
+                        <div class="hash-tag-list"></div>
+                    </div>
+                    <div class="cmp-teaser__image">
+                        <div data-cmp-is="image" class="cmp-image">
+                            <img src="//" loading="lazy" class="cmp-image__image"
+                                 itemprop="contentUrl" width="760" height="507"
+                                 alt="Alt Text">
                         </div>
                     </div>
-                </a>
-            </div>
+                </div>
+            </a>
         </div>
     </div>
-    <div data-sly-test="${listNewsEvent.objectList.size == 0}"><h3>No articles available to be displayed.</h3></div>
-</sly>
+</div>
+<div class="cmp-container recommended-fragment-container" data-parentpath="${properties.cfParentPath}"
+     data-maxElement="${properties.maxItems}"
+     data-sly-test="${properties.listFrom=='childrenAsFragment'}">
+    <div class="aem-Grid aem-Grid--12 aem-Grid--default--12 aem-Grid--phone--12">
+        <div class="teaser cmp-teaser-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--4 recommended-fragment-list">
+            <a class="redirect-link" href="https://www.google.com">
+                <div class="cmp-teaser">
+                    <div class="cmp-teaser__content">
+                        <div class="cmp-teaser__action-container"></div>
+                        <p class="cmp-teaser__pretitle"></p>
+                        <h3 class="cmp-teaser__title"></h3>
+                        <div class="hash-tag-list"></div>
+                    </div>
+                    <div class="cmp-teaser__image">
+                        <div data-cmp-is="image" class="cmp-image">
+                            <img src="//" loading="lazy" class="cmp-image__image"
+                                 itemprop="contentUrl" width="760" height="507"
+                                 alt="Alt Text">
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<div data-sly-test="${listNewsEvent.objectList.size == 0}"><h3>No articles available to be displayed.</h3></div>
