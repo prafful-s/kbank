@@ -88,6 +88,10 @@
                             <artifactId>jsoup</artifactId>
                             <target>/apps/kbank-vendor-packages/application/install</target>
                         </embedded>
+                        <embedded>
+                            <groupId>com.program2</groupId>
+                            <target>/apps/kbank-vendor-packages/application/install</target>
+                        </embedded>
                     </embeddeds>
                 </configuration>
             </plugin>
@@ -225,6 +229,13 @@
             <version>1.8.3</version>
             <scope>provided</scope>
         </dependency>
-
+        <dependency>
+            <groupId>com.program2</groupId>
+            <artifactId>aem-program2-project.core</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <type>jar</type>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/dependency/aem-program2-project.core-0.0.1-SNAPSHOT.jar</systemPath>
+        </dependency>
     </dependencies>
 </project>
